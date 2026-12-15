@@ -106,10 +106,11 @@ def _path(url):
 
 def write_all(gsc, ga, history):
     """gsc = fetch_gsc.fetch_weeks(), ga = fetch_ga4.fetch_overview(), history = data.json['history']"""
-    # 1. vývoj po týždňoch (každý bod = posledných 28 dní k danému pondelku)
+    # 1. vývoj po týždňoch (každý bod = posledných 28 dní k danému pondelku);
+    #    dátum ide ako text „22. 6. 2026“, aby ho tabuľka neprepočítala podľa svojho jazyka
     _write("vyvoj.csv",
            ["Dátum", "Kliky z Googlu", "Zobrazenia v Googli", "Priemerná pozícia", "Návštevy z vyhľadávania"],
-           [[h["date"], h["clicks"], h["impressions"], h["position"], h["sessions"]] for h in history])
+           [[_sk(h["date"]), h["clicks"], h["impressions"], h["position"], h["sessions"]] for h in history])
 
     teraz, obdobie = [], [f"Aktualizované {_sk(date.today().isoformat())}"]
 
