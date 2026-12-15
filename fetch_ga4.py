@@ -12,6 +12,7 @@ import sys
 import json
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 
 try:
     from google.analytics.data_v1beta import BetaAnalyticsDataClient
@@ -131,14 +132,19 @@ def fetch_weeks():
     return {"current_week": cur, "previous_week": prev}
 
 
-def _simple_report(client, dims, metrics, start, end, limit=50):
-    """Jednoduchý report zoradený zostupne podľa prvej metriky. Vracia riadky ako zoznamy reťazcov."""
+def _simple_report(client, dims, metrics, start, end, limit=50, contains=None):
+    """Jednoduchý report zoradený zostupne podľa prvej metriky. Vracia riadky ako zoznamy reťazcov.
+    contains = text, ktorý musí obsahovať prvá dimenzia."""
     request = RunReportRequest(
         property=f"properties/{PROPERTY_ID}",
         dimensions=[Dimension(name=d) for d in dims],
         metrics=[Metric(name=m) for m in metrics],
         date_ranges=[DateRange(start_date=start, end_date=end)],
         order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name=metrics[0]), desc=True)],
+        dimension_filter=FilterExpression(filter=Filter(
+            field_name=dims[0],
+            string_filter=Filter.StringFilter(value=contains, match_type=Filter.StringFilter.MatchType.CONTAINS),
+        )) if contains else None,
         limit=limit,
     )
     response = client.run_report(request)
@@ -166,6 +172,13 @@ def fetch_overview():
         pages = [{"page": r[0], "views": int(r[1]), "sessions": int(r[2])}
                  for r in _simple_report(client, ["pagePath"], ["screenPageViews", "sessions"], *cur, limit=30)
                  if r[0] and r[0] != "(not set)"]
+        # čo ľudia píšu do vyhľadávania priamo na e-shope (Webnode: /search/?text=…), za 90 dní
+        searches = {}
+        for path, views in _simple_report(client, ["pagePathPlusQueryString"], ["screenPageViews"],
+                                          "90daysAgo", "yesterday", limit=1000, contains="/search/"):
+            q = parse_qs(urlsplit(path).query).get("text", [""])[0].strip().lower()
+            if q:
+                searches[q] = searches.get(q, 0) + int(views)
         orders = {}
         for key, rng in (("current", cur), ("previous", prev)):
             rows = _simple_report(client, [], ["ecommercePurchases", "purchaseRevenue"], *rng)
@@ -175,6 +188,7 @@ def fetch_overview():
         return None
 
     return {"channels": channels, "pages": pages, "orders": orders,
+            "searches": sorted(searches.items(), key=lambda kv: (-kv[1], kv[0])),
             "date_range": {"current": list(cur), "previous": list(prev)}}
 
 

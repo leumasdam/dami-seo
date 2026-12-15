@@ -15,6 +15,7 @@ Samostatné spustenie (dáta si stiahne samo, data.json nemení):  python export
 
 import csv
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -183,6 +184,13 @@ def write_all(gsc, ga, history):
         # 4. čo si na webe pozerajú
         _write("stranky.csv", ["Stránka", "Zobrazenia stránky", "Návštevy"],
                [[r["page"], r["views"], r["sessions"]] for r in ga["pages"]])
+
+        # 5. čo hľadajú priamo na e-shope (posledných 90 dní, pri menšom okne je to pár riadkov).
+        #    Súbor je verejný, preto len výrazy hľadané aspoň dvakrát a bez e-mailov či dlhých čísel:
+        #    do vyhľadávania ľudia občas napíšu aj meno, adresu alebo telefón.
+        hladane = [[q, n] for q, n in (ga.get("searches") or [])
+                   if n >= 2 and "@" not in q and not re.search(r"\d{6,}", q.replace(" ", ""))]
+        _write("hladanie.csv", ["Hľadané na e-shope", "Koľkokrát"], hladane[:40])
 
     if teraz:
         teraz.append(["Reklama (útrata, objednávky z reklamy)", "zatiaľ nebeží", "", "",
