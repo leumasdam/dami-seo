@@ -109,10 +109,11 @@ def _path(url):
 def write_all(gsc, ga, history):
     """gsc = fetch_gsc.fetch_weeks(), ga = fetch_ga4.fetch_overview(), history = data.json['history']"""
     # 1. vývoj po týždňoch (každý bod = posledných 28 dní k danému pondelku);
-    #    dátum ide ako text „22. 6. 2026“, aby ho tabuľka neprepočítala podľa svojho jazyka
+    #    dátum ide ako text „do 22. 6. 2026“: samotné „3. 8. 2026“ by IMPORTDATA s en_US
+    #    prečítal ako 8. marca a ukázal poradové číslo dňa
     _write("vyvoj.csv",
-           ["Dátum", "Kliky z Googlu", "Zobrazenia v Googli", "Priemerná pozícia", "Návštevy z vyhľadávania"],
-           [[_sk(h["date"]), h["clicks"], h["impressions"], h["position"], h["sessions"]] for h in history])
+           ["28 dní", "Kliky z Googlu", "Zobrazenia v Googli", "Priemerná pozícia", "Návštevy z vyhľadávania"],
+           [["do " + _sk(h["date"]), h["clicks"], h["impressions"], h["position"], h["sessions"]] for h in history])
 
     teraz, obdobie = [], [f"Aktualizované {_sk(date.today().isoformat())}"]
 
@@ -171,8 +172,9 @@ def write_all(gsc, ga, history):
             obdobie.append(f"Analytics {_sk(r[0])} – {_sk(r[1])}")
 
         # 3. odkiaľ ľudia prišli
-        _write("kanaly.csv", ["Odkiaľ prišli", "Návštevy", "28 dní predtým", "Čo to znamená"],
-               [[KANALY.get(k, (k, ""))[0], v, ch0.get(k, 0), KANALY.get(k, (k, ""))[1]]
+        # rovnaké poradie stĺpcov ako teraz.csv, aby v tabuľke sedeli pod sebou
+        _write("kanaly.csv", ["Odkiaľ prišli", "Posledných 28 dní", "28 dní predtým", "Zmena", "Čo to znamená"],
+               [[KANALY.get(k, (k, ""))[0], v, ch0.get(k, 0), _zmena(v, ch0.get(k, 0)), KANALY.get(k, (k, ""))[1]]
                 for k, v in sorted(ch1.items(), key=lambda kv: -kv[1])])
 
         # 4. čo si na webe pozerajú
