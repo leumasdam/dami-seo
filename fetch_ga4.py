@@ -16,7 +16,7 @@ from pathlib import Path
 try:
     from google.analytics.data_v1beta import BetaAnalyticsDataClient
     from google.analytics.data_v1beta.types import (
-        DateRange, Dimension, Metric, RunReportRequest, FilterExpression, Filter
+        DateRange, Dimension, Metric, RunReportRequest, FilterExpression, Filter, OrderBy
     )
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
@@ -129,6 +129,48 @@ def fetch_weeks():
     prev = run_report(client, prev_start.isoformat(), prev_end.isoformat())
 
     return {"current_week": cur, "previous_week": prev}
+
+
+def _simple_report(client, dims, metrics, start, end, limit=50):
+    """Jednoduchý report zoradený zostupne podľa prvej metriky. Vracia riadky ako zoznamy reťazcov."""
+    request = RunReportRequest(
+        property=f"properties/{PROPERTY_ID}",
+        dimensions=[Dimension(name=d) for d in dims],
+        metrics=[Metric(name=m) for m in metrics],
+        date_ranges=[DateRange(start_date=start, end_date=end)],
+        order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name=metrics[0]), desc=True)],
+        limit=limit,
+    )
+    response = client.run_report(request)
+    return [[v.value for v in r.dimension_values] + [v.value for v in r.metric_values] for r in response.rows]
+
+
+def fetch_overview():
+    """Celkový pohľad pre Google tabuľku (export_sheet.py): návštevy podľa kanála
+    za aktuálne a predošlé obdobie a najnavštevovanejšie stránky (všetky kanály)."""
+    client = get_client()
+    if not client:
+        return None
+
+    window = int(os.environ.get("WINDOW_DAYS", "28"))
+    today = date.today()
+    cur = ((today - timedelta(days=window)).isoformat(), (today - timedelta(days=1)).isoformat())
+    prev = ((today - timedelta(days=2*window + 1)).isoformat(), (today - timedelta(days=window + 1)).isoformat())
+
+    try:
+        channels = {
+            key: [{"channel": r[0], "sessions": int(r[1])}
+                  for r in _simple_report(client, ["sessionDefaultChannelGroup"], ["sessions"], *rng)]
+            for key, rng in (("current", cur), ("previous", prev))
+        }
+        pages = [{"page": r[0], "views": int(r[1]), "sessions": int(r[2])}
+                 for r in _simple_report(client, ["pagePath"], ["screenPageViews", "sessions"], *cur, limit=30)
+                 if r[0] and r[0] != "(not set)"]
+    except Exception as e:
+        print(f"  ⚠ GA4 prehľad zlyhal: {e}", file=sys.stderr)
+        return None
+
+    return {"channels": channels, "pages": pages, "date_range": {"current": list(cur), "previous": list(prev)}}
 
 
 if __name__ == "__main__":

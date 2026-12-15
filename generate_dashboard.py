@@ -128,6 +128,15 @@ def main() -> int:
 
     DATA_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n✓ data.json updated · {len(quick_wins)} quick wins · {len(top_actions)} top actions")
+
+    # === Podklady pre Google tabuľku (sheet/*.csv, číta ich IMPORTDATA) ===
+    # Chyba tu nesmie zhodiť dashboard, ale musí byť v logu vidieť.
+    try:
+        from fetch_ga4 import fetch_overview
+        from export_sheet import write_all
+        write_all(gsc, fetch_overview() if ga4 else None, history)
+    except Exception as e:
+        print(f"  ✗ export_sheet zlyhal: {e}", file=sys.stderr)
     return 0
 
 

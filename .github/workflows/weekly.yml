@@ -42,15 +42,15 @@ jobs:
           WINDOW_DAYS: '28'
         run: python generate_dashboard.py
 
-      - name: Commit & push if data.json changed
+      - name: Commit & push if data.json or sheet/ changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -z "$(git status --porcelain data.json)" ]]; then
-            echo "= data.json unchanged"
+          if [[ -z "$(git status --porcelain data.json sheet)" ]]; then
+            echo "= data.json and sheet/ unchanged"
             exit 0
           fi
-          git add data.json
+          git add data.json sheet
           git commit -m "chore(seo): weekly auto-update [skip ci]"
           for i in 1 2 3; do
             if git pull --rebase origin master && git push; then
