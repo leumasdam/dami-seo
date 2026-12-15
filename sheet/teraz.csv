@@ -1,6 +1,9 @@
-Ukazovateľ,Posledných 28 dní,28 dní predtým,Zmena
-Kliky z Googlu,106,86,o 23 % viac
-Zobrazenia v Googli,2148,1677,o 28 % viac
-Priemerná pozícia v Googli,5.8,5.4,"horšie o 0,4"
-Návštevy z vyhľadávania,120,116,o 3 % viac
-Všetky návštevy webu,163,181,o 10 % menej
+Ukazovateľ,Posledných 28 dní,28 dní predtým,Zmena,Čo to znamená,Odkiaľ to berieme
+Zobrazenia v Googli,2148,1677,o 28 % viac,Koľkokrát sa náš web ukázal ľuďom vo výsledkoch vyhľadávania.,Google Search Console
+Kliky z Googlu,106,86,o 23 % viac,Koľkokrát na nás vo výsledkoch aj klikli.,Google Search Console
+Priemerná pozícia v Googli,5.8,5.4,"horšie o 0,4","Na ktorom mieste vo výsledkoch sme v priemere. 1 je úplne hore, od 11 je druhá strana.",Google Search Console
+Návštevy z vyhľadávania,120,116,o 3 % viac,"Návštevy webu, ktoré prišli z Googlu a iných vyhľadávačov, bez reklamy.",Google Analytics
+Všetky návštevy webu,163,181,o 10 % menej,"Všetky návštevy dokopy, nech prišli odkiaľkoľvek.",Google Analytics
+Objednávky cez web,zatiaľ nemeriame,,,Koľko objednávok prišlo cez e-shop.,"Google Analytics, zapneme pri spustení nového webu"
+Tržby cez web,zatiaľ nemeriame,,,Za koľko eur sa cez e-shop predalo.,"Google Analytics, zapneme pri spustení nového webu"
+"Reklama (útrata, objednávky z reklamy)",zatiaľ nebeží,,,Koľko stála reklama a čo priniesla.,"Google Ads, pridáme po spustení reklamy"

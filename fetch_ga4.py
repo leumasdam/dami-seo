@@ -166,11 +166,16 @@ def fetch_overview():
         pages = [{"page": r[0], "views": int(r[1]), "sessions": int(r[2])}
                  for r in _simple_report(client, ["pagePath"], ["screenPageViews", "sessions"], *cur, limit=30)
                  if r[0] and r[0] != "(not set)"]
+        orders = {}
+        for key, rng in (("current", cur), ("previous", prev)):
+            rows = _simple_report(client, [], ["ecommercePurchases", "purchaseRevenue"], *rng)
+            orders[key] = {"count": int(float(rows[0][0])), "revenue": round(float(rows[0][1]), 2)} if rows else {"count": 0, "revenue": 0}
     except Exception as e:
         print(f"  ⚠ GA4 prehľad zlyhal: {e}", file=sys.stderr)
         return None
 
-    return {"channels": channels, "pages": pages, "date_range": {"current": list(cur), "previous": list(prev)}}
+    return {"channels": channels, "pages": pages, "orders": orders,
+            "date_range": {"current": list(cur), "previous": list(prev)}}
 
 
 if __name__ == "__main__":

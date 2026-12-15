@@ -1,5 +1,5 @@
-Odkiaľ prišli,Návštevy,Predtým
-Vyhľadávanie (Google a iné),120,116
-"Priamo (napísaná adresa, záložka)",38,60
-AI asistenti (ChatGPT a podobné),4,1
-Nezaradené,1,3
+Odkiaľ prišli,Návštevy,28 dní predtým,Čo to znamená
+Vyhľadávanie,120,116,"Našli nás cez Google alebo iný vyhľadávač, bez platenej reklamy."
+Priamo,38,60,"Napísali adresu, mali ju v záložkách, alebo sa zdroj nedal zistiť."
+AI asistenti,4,1,Prišli z odkazu v ChatGPT alebo inom AI asistentovi.
+Nezaradené,1,3,"Google nevedel určiť, odkiaľ návšteva prišla."

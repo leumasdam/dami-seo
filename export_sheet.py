@@ -22,22 +22,24 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OUT = ROOT / "sheet"
 
+# kanál v Analytics → (názov po slovensky, vysvetlenie pre klienta)
 KANALY = {
-    "Organic Search": "Vyhľadávanie (Google a iné)",
-    "Direct": "Priamo (napísaná adresa, záložka)",
-    "Paid Search": "Platená reklama vo vyhľadávaní",
-    "Paid Shopping": "Platená reklama v Nákupoch",
-    "Cross-network": "Reklama Google (Performance Max)",
-    "Display": "Bannerová reklama",
-    "Organic Social": "Sociálne siete",
-    "Paid Social": "Platená reklama na sociálnych sieťach",
-    "Organic Shopping": "Google Nákupy (neplatené)",
-    "Referral": "Odkazy z iných webov",
-    "Email": "E-mail",
-    "Organic Video": "Video",
-    "AI Assistant": "AI asistenti (ChatGPT a podobné)",
-    "Unassigned": "Nezaradené",
+    "Organic Search": ("Vyhľadávanie", "Našli nás cez Google alebo iný vyhľadávač, bez platenej reklamy."),
+    "Direct": ("Priamo", "Napísali adresu, mali ju v záložkách, alebo sa zdroj nedal zistiť."),
+    "Paid Search": ("Reklama vo vyhľadávaní", "Klikli na našu platenú reklamu vo výsledkoch Googlu."),
+    "Paid Shopping": ("Reklama v Nákupoch", "Klikli na platený produkt v Google Nákupoch."),
+    "Cross-network": ("Reklama Google (Performance Max)", "Klikli na reklamu, ktorú Google sám rozmiestňuje po svojich službách."),
+    "Display": ("Bannerová reklama", "Klikli na obrázkovú reklamu na inom webe."),
+    "Organic Social": ("Sociálne siete", "Prišli z Facebooku, Instagramu a podobne, nie z reklamy."),
+    "Paid Social": ("Reklama na sociálnych sieťach", "Klikli na platenú reklamu na Facebooku alebo Instagrame."),
+    "Organic Shopping": ("Google Nákupy (neplatené)", "Klikli na náš produkt v Google Nákupoch bez reklamy."),
+    "Referral": ("Odkazy z iných webov", "Klikli na odkaz na inej stránke."),
+    "Email": ("E-mail", "Klikli na odkaz v e-maile."),
+    "Organic Video": ("Video", "Prišli z YouTube alebo iného videa."),
+    "AI Assistant": ("AI asistenti", "Prišli z odkazu v ChatGPT alebo inom AI asistentovi."),
+    "Unassigned": ("Nezaradené", "Google nevedel určiť, odkiaľ návšteva prišla."),
 }
+GSC, GA = "Google Search Console", "Google Analytics"
 
 
 def _write(name, header, rows):
@@ -118,9 +120,12 @@ def write_all(gsc, ga, history):
         cur, prev = gsc["current_week"], gsc["previous_week"]
         (c1, i1, p1), (c0, i0, p0) = _sum(cur), _sum(prev)
         teraz += [
-            ["Kliky z Googlu", c1, c0, _zmena(c1, c0)],
-            ["Zobrazenia v Googli", i1, i0, _zmena(i1, i0)],
-            ["Priemerná pozícia v Googli", round(p1, 1), round(p0, 1), _pozicia_zmena(p1, p0)],
+            ["Zobrazenia v Googli", i1, i0, _zmena(i1, i0),
+             "Koľkokrát sa náš web ukázal ľuďom vo výsledkoch vyhľadávania.", GSC],
+            ["Kliky z Googlu", c1, c0, _zmena(c1, c0),
+             "Koľkokrát na nás vo výsledkoch aj klikli.", GSC],
+            ["Priemerná pozícia v Googli", round(p1, 1), round(p0, 1), _pozicia_zmena(p1, p0),
+             "Na ktorom mieste vo výsledkoch sme v priemere. 1 je úplne hore, od 11 je druhá strana.", GSC],
         ]
         r = gsc.get("date_range", {}).get("current")
         if r:
@@ -141,23 +146,44 @@ def write_all(gsc, ga, history):
         s1, s0 = sum(ch1.values()), sum(ch0.values())
         o1, o0 = ch1.get("Organic Search", 0), ch0.get("Organic Search", 0)
         teraz += [
-            ["Návštevy z vyhľadávania", o1, o0, _zmena(o1, o0)],
-            ["Všetky návštevy webu", s1, s0, _zmena(s1, s0)],
+            ["Návštevy z vyhľadávania", o1, o0, _zmena(o1, o0),
+             "Návštevy webu, ktoré prišli z Googlu a iných vyhľadávačov, bez reklamy.", GA],
+            ["Všetky návštevy webu", s1, s0, _zmena(s1, s0),
+             "Všetky návštevy dokopy, nech prišli odkiaľkoľvek.", GA],
         ]
+        # Objednávky a tržby: kým Analytics nevidí ani jeden nákup, nepíšeme nulu, ale že sa nemerajú.
+        od = ga.get("orders") or {}
+        n1, n0 = od.get("current", {}).get("count", 0), od.get("previous", {}).get("count", 0)
+        t1, t0 = od.get("current", {}).get("revenue", 0), od.get("previous", {}).get("revenue", 0)
+        if n1 or n0:
+            teraz += [
+                ["Objednávky cez web", n1, n0, _zmena(n1, n0), "Koľko objednávok prišlo cez e-shop.", GA],
+                ["Tržby cez web (€)", t1, t0, _zmena(t1, t0), "Za koľko eur sa cez e-shop predalo.", GA],
+            ]
+        else:
+            kedy = GA + ", zapneme pri spustení nového webu"
+            teraz += [
+                ["Objednávky cez web", "zatiaľ nemeriame", "", "", "Koľko objednávok prišlo cez e-shop.", kedy],
+                ["Tržby cez web", "zatiaľ nemeriame", "", "", "Za koľko eur sa cez e-shop predalo.", kedy],
+            ]
         r = ga.get("date_range", {}).get("current")
         if r:
             obdobie.append(f"Analytics {_sk(r[0])} – {_sk(r[1])}")
 
         # 3. odkiaľ ľudia prišli
-        _write("kanaly.csv", ["Odkiaľ prišli", "Návštevy", "Predtým"],
-               [[KANALY.get(k, k), v, ch0.get(k, 0)] for k, v in sorted(ch1.items(), key=lambda kv: -kv[1])])
+        _write("kanaly.csv", ["Odkiaľ prišli", "Návštevy", "28 dní predtým", "Čo to znamená"],
+               [[KANALY.get(k, (k, ""))[0], v, ch0.get(k, 0), KANALY.get(k, (k, ""))[1]]
+                for k, v in sorted(ch1.items(), key=lambda kv: -kv[1])])
 
         # 4. čo si na webe pozerajú
         _write("stranky.csv", ["Stránka", "Zobrazenia stránky", "Návštevy"],
                [[r["page"], r["views"], r["sessions"]] for r in ga["pages"]])
 
     if teraz:
-        _write("teraz.csv", ["Ukazovateľ", "Posledných 28 dní", "28 dní predtým", "Zmena"], teraz)
+        teraz.append(["Reklama (útrata, objednávky z reklamy)", "zatiaľ nebeží", "", "",
+                      "Koľko stála reklama a čo priniesla.", "Google Ads, pridáme po spustení reklamy"])
+        _write("teraz.csv", ["Ukazovateľ", "Posledných 28 dní", "28 dní predtým", "Zmena",
+                             "Čo to znamená", "Odkiaľ to berieme"], teraz)
     _write("obdobie.csv", ["Obdobie"], [[" · ".join(obdobie)]])
 
 
