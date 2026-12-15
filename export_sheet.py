@@ -60,6 +60,9 @@ def _zmena(now, prev):
     """Slovné porovnanie, aby ho tabuľka nečítala ako číslo."""
     if not prev:
         return "predtým nič" if now else "bez zmeny"
+    if max(now, prev) < 20:  # pri pár kusoch percentá zavádzajú (z 1 na 4 nie je „o 300 % viac“)
+        d = now - prev
+        return "bez zmeny" if d == 0 else f"o {abs(d)} {'viac' if d > 0 else 'menej'}"
     p = round((now / prev - 1) * 100)
     if p == 0:
         return "bez zmeny"
