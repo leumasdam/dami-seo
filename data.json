@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-07",
-  "week": "KW 50 · 2026-11-30 → 2026-12-07",
+  "lastUpdated": "2026-12-15",
+  "week": "KW 51 · 2026-12-08 → 2026-12-15",
   "site": "dami-pracovne-odevy.sk",
   "source": "GSC + GA4 + PSI · auto-update Mondays 06:00 UTC",
   "_meta": {
@@ -11,28 +11,28 @@
   },
   "kpi": {
     "clicks": {
-      "value": 109,
-      "wow_pct": 21.1
+      "value": 106,
+      "wow_pct": 23.3
     },
     "impressions": {
-      "value": 2179,
-      "wow_pct": 21.0
+      "value": 2148,
+      "wow_pct": 28.1
     },
     "avg_position": {
-      "value": 5.5,
-      "wow_delta": 0.3
+      "value": 5.8,
+      "wow_delta": 0.4
     },
     "ctr": {
-      "value": 5.0,
-      "wow_delta": 0.01
+      "value": 4.93,
+      "wow_delta": -0.19
     },
     "sessions_organic": {
-      "value": 128,
-      "wow_pct": 6.7
+      "value": 120,
+      "wow_pct": 3.4
     },
     "conversion_rate": {
       "value": 0.0,
-      "wow_delta": -0.83
+      "wow_delta": -0.86
     },
     "revenue_eur": {
       "value": 0,
@@ -40,17 +40,6 @@
     }
   },
   "history": [
-    {
-      "week": "KW 25",
-      "date": "2026-06-15",
-      "clicks": 30,
-      "impressions": 1242,
-      "position": 9.0,
-      "ctr": 2.42,
-      "sessions": 54,
-      "conv": 0.0,
-      "revenue": 0
-    },
     {
       "week": "KW 26",
       "date": "2026-06-22",
@@ -325,49 +314,60 @@
       "sessions": 128,
       "conv": 0.0,
       "revenue": 0
+    },
+    {
+      "week": "KW 51",
+      "date": "2026-12-15",
+      "clicks": 106,
+      "impressions": 2148,
+      "position": 5.8,
+      "ctr": 4.93,
+      "sessions": 120,
+      "conv": 0.0,
+      "revenue": 0
     }
   ],
   "ai_summary": {
-    "sk": "Web stabilný: <b>109 klikov</b> (+21 % vs predošlé obdobie), <b>2179 zobrazení</b>, priemerná pozícia <b>5.5</b>. Najsilnejšia príležitosť: query <i>pracovné odevy piešťany</i> na pozícii 9.2 s <b>73</b> zobrazeniami — push do top 3 môže priniesť ~<b>+8 klikov</b>. Risk: stránka <code>https://www.dami-pracovne-odevy.sk/p/desman-bunda/</code> stratila <b>100 %</b> klikov vs predošlé obdobie — odporúčam audit."
+    "sk": "Web stabilný: <b>106 klikov</b> (+23 % vs predošlé obdobie), <b>2148 zobrazení</b>, priemerná pozícia <b>5.8</b>. Najsilnejšia príležitosť: query <i>pracovné odevy piešťany</i> na pozícii 9.4 s <b>85</b> zobrazeniami — push do top 3 môže priniesť ~<b>+9 klikov</b>. Risk: stránka <code>https://www.dami-pracovne-odevy.sk/p/desman-bunda/</code> stratila <b>100 %</b> klikov vs predošlé obdobie — odporúčam audit."
   },
   "quick_wins": [
     {
       "query": "pracovné odevy piešťany",
       "page": "https://www.dami-pracovne-odevy.sk/kontakt/",
-      "position": 9.2,
-      "impressions": 73,
+      "position": 9.4,
+      "impressions": 85,
       "clicks": 0,
       "ctr": 0,
-      "wow_impressions": 61,
-      "wow_position": -2.1,
-      "potential_clicks": 8,
-      "priority": 44,
+      "wow_impressions": 69,
+      "wow_position": -2.5,
+      "potential_clicks": 9,
+      "priority": 51,
       "action": "Pridať 200 slov + interné linky z najsilnejších stránok, optimalizovať H2/H3"
     },
     {
       "query": "pracovné odevy piešťany",
       "page": "https://www.dami-pracovne-odevy.sk/pracovne-odevy/",
-      "position": 6.4,
-      "impressions": 110,
-      "clicks": 1,
-      "ctr": 0.9,
-      "wow_impressions": 35,
-      "wow_position": -1.0,
+      "position": 5.9,
+      "impressions": 108,
+      "clicks": 0,
+      "ctr": 0,
+      "wow_impressions": 34,
+      "wow_position": -2.0,
       "potential_clicks": 11,
-      "priority": 33,
+      "priority": 43,
       "action": "Pridať 200 slov + interné linky z najsilnejších stránok, optimalizovať H2/H3"
     },
     {
       "query": "dami",
       "page": "https://www.dami-pracovne-odevy.sk/",
-      "position": 4.2,
-      "impressions": 177,
-      "clicks": 9,
-      "ctr": 5.1,
-      "wow_impressions": -19,
-      "wow_position": -0.5,
+      "position": 4.1,
+      "impressions": 166,
+      "clicks": 8,
+      "ctr": 4.8,
+      "wow_impressions": -23,
+      "wow_position": -0.9,
       "potential_clicks": 10,
-      "priority": 28,
+      "priority": 30,
       "action": "Pridať 200 slov + interné linky z najsilnejších stránok, optimalizovať H2/H3"
     }
   ],
@@ -377,8 +377,8 @@
       "page": "https://www.dami-pracovne-odevy.sk/kontakt/",
       "position": 2.0,
       "ctr": 0,
-      "expected_ctr": 16.2,
-      "impressions": 70,
+      "expected_ctr": 16.3,
+      "impressions": 69,
       "current_title": "—",
       "suggested_title": "Uspora piešťany | Doprava zadarmo nad 50 €",
       "potential_clicks": 11,
@@ -387,50 +387,26 @@
     {
       "query": "uspora piešťany",
       "page": "https://www.dami-pracovne-odevy.sk/pracovne-odevy/",
-      "position": 1.9,
-      "ctr": 4.29,
-      "expected_ctr": 16.6,
-      "impressions": 70,
-      "current_title": "—",
-      "suggested_title": "Uspora piešťany | Doprava zadarmo nad 50 €",
-      "potential_clicks": 8,
-      "priority": 4
-    },
-    {
-      "query": "pracovné odevy",
-      "page": "https://www.dami-pracovne-odevy.sk/",
       "position": 1.8,
-      "ctr": 4.35,
-      "expected_ctr": 18.2,
-      "impressions": 46,
-      "current_title": "—",
-      "suggested_title": "Pracovné odevy | Doprava zadarmo nad 50 €",
-      "potential_clicks": 6,
-      "priority": 3
-    },
-    {
-      "query": "uspora piešťany",
-      "page": "https://www.dami-pracovne-odevy.sk/pracovna-obuv/",
-      "position": 2.0,
-      "ctr": 5.71,
-      "expected_ctr": 16.2,
-      "impressions": 70,
+      "ctr": 7.25,
+      "expected_ctr": 17.7,
+      "impressions": 69,
       "current_title": "—",
       "suggested_title": "Uspora piešťany | Doprava zadarmo nad 50 €",
       "potential_clicks": 7,
       "priority": 3
     },
     {
-      "query": "pracovna obuv",
-      "page": "https://www.dami-pracovne-odevy.sk/",
-      "position": 2.5,
-      "ctr": 2.44,
-      "expected_ctr": 13.4,
-      "impressions": 41,
+      "query": "uspora piešťany",
+      "page": "https://www.dami-pracovne-odevy.sk/pracovna-obuv/",
+      "position": 2.0,
+      "ctr": 5.8,
+      "expected_ctr": 16.3,
+      "impressions": 69,
       "current_title": "—",
-      "suggested_title": "Pracovná obuv S1P / S3 / S5 — všetky bezpečnostné triedy",
-      "potential_clicks": 4,
-      "priority": 2
+      "suggested_title": "Uspora piešťany | Doprava zadarmo nad 50 €",
+      "potential_clicks": 7,
+      "priority": 3
     }
   ],
   "falling_pages": [
@@ -439,8 +415,8 @@
       "clicks_now": 0,
       "clicks_prev": 3,
       "wow_pct": -100.0,
-      "position_now": 7.4,
-      "position_prev": 16.3,
+      "position_now": 7.0,
+      "position_prev": 11.2,
       "likely_cause": "Pozícia stabilná, ale clicks padajú — možno SERP feature alebo seasonal",
       "action": "Pozrieť SERP, porovnať s top 3, doplniť chýbajúci obsah"
     }
@@ -448,50 +424,50 @@
   "rising_queries": [
     {
       "query": "pracovné odevy piešťany",
-      "impressions_now": 73,
-      "impressions_prev": 12,
-      "growth_pct": 508,
+      "impressions_now": 85,
+      "impressions_prev": 16,
+      "growth_pct": 431,
       "page_ranked": "https://www.dami-pracovne-odevy.sk/kontakt/",
       "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
     },
     {
-      "query": "pracovná obuv piešťany",
-      "impressions_now": 51,
-      "impressions_prev": 25,
-      "growth_pct": 104,
-      "page_ranked": "https://www.dami-pracovne-odevy.sk/",
-      "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
-    },
-    {
-      "query": "pracovná obuv piešťany",
-      "impressions_now": 48,
-      "impressions_prev": 25,
-      "growth_pct": 92,
-      "page_ranked": "https://www.dami-pracovne-odevy.sk/pracovna-obuv/",
-      "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
-    },
-    {
       "query": "kucharske nohavice",
-      "impressions_now": 28,
-      "impressions_prev": 11,
-      "growth_pct": 154,
+      "impressions_now": 39,
+      "impressions_prev": 14,
+      "growth_pct": 178,
       "page_ranked": "https://www.dami-pracovne-odevy.sk/kucharske-nohavice/",
       "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
     },
     {
-      "query": "dámske polokošele",
-      "impressions_now": 26,
-      "impressions_prev": 2,
-      "growth_pct": 1200,
-      "page_ranked": "https://www.dami-pracovne-odevy.sk/tricka-polokosele/",
+      "query": "čapica",
+      "impressions_now": 30,
+      "impressions_prev": 1,
+      "growth_pct": 2900,
+      "page_ranked": "https://www.dami-pracovne-odevy.sk/capice-siltovky/",
       "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
     },
     {
-      "query": "dami pracovné odevy",
-      "impressions_now": 20,
-      "impressions_prev": 9,
-      "growth_pct": 122,
-      "page_ranked": "https://www.dami-pracovne-odevy.sk/zeny/",
+      "query": "prirucnik",
+      "impressions_now": 24,
+      "impressions_prev": 0,
+      "growth_pct": null,
+      "page_ranked": "https://www.dami-pracovne-odevy.sk/p/prirucnik/",
+      "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
+    },
+    {
+      "query": "cxs mesa",
+      "impressions_now": 24,
+      "impressions_prev": 0,
+      "growth_pct": null,
+      "page_ranked": "https://www.dami-pracovne-odevy.sk/p/randwik/",
+      "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
+    },
+    {
+      "query": "pracovne odevy",
+      "impressions_now": 21,
+      "impressions_prev": 11,
+      "growth_pct": 90,
+      "page_ranked": "https://www.dami-pracovne-odevy.sk/",
       "action": "Pridať obsah optimalizovaný na tento query na existujúcu stránku"
     }
   ],
@@ -518,7 +494,7 @@
       "priority": 1,
       "type": "quick_win",
       "title": "pracovné odevy piešťany — push na pos 1-3",
-      "impact": "+8 klikov/týždeň",
+      "impact": "+9 klikov/týždeň",
       "effort": "1 h",
       "details": "Pridať 200 slov + interné linky z najsilnejších stránok, optimalizovať H2/H3"
     },
@@ -528,7 +504,7 @@
       "title": "Title rewrite — https://www.dami-pracovne-odevy.sk/kontakt/",
       "impact": "+11 klikov/týždeň (potential)",
       "effort": "10 min",
-      "details": "Súčasný CTR 0 % @ pos 2.0 (benchmark 16.2 %). Nový návrh: 'Uspora piešťany | Doprava zadarmo nad 50 €'"
+      "details": "Súčasný CTR 0 % @ pos 2.0 (benchmark 16.3 %). Nový návrh: 'Uspora piešťany | Doprava zadarmo nad 50 €'"
     },
     {
       "priority": 3,
