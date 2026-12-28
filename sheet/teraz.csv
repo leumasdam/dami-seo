@@ -1,9 +1,9 @@
 Ukazovateľ,Posledných 28 dní,28 dní predtým,Zmena,Čo to znamená,Odkiaľ to berieme
-Zobrazenia v Googli,2048,1777,o 15 % viac,Koľkokrát sa náš web ukázal ľuďom vo výsledkoch vyhľadávania.,Google Search Console
-Kliky z Googlu,95,95,bez zmeny,Koľkokrát na nás vo výsledkoch aj klikli.,Google Search Console
-Priemerná pozícia v Googli,5.9,5.1,"horšie o 0,8","Na ktorom mieste vo výsledkoch sme v priemere. 1 je úplne hore, od 11 je druhá strana.",Google Search Console
-Návštevy z vyhľadávania,104,120,o 13 % menej,"Návštevy webu, ktoré prišli z Googlu a iných vyhľadávačov, bez reklamy.",Google Analytics
-Všetky návštevy webu,148,173,o 14 % menej,"Všetky návštevy dokopy, nech prišli odkiaľkoľvek.",Google Analytics
+Zobrazenia v Googli,1629,1973,o 17 % menej,Koľkokrát sa náš web ukázal ľuďom vo výsledkoch vyhľadávania.,Google Search Console
+Kliky z Googlu,70,104,o 33 % menej,Koľkokrát na nás vo výsledkoch aj klikli.,Google Search Console
+Priemerná pozícia v Googli,6.6,5.1,"horšie o 1,5","Na ktorom mieste vo výsledkoch sme v priemere. 1 je úplne hore, od 11 je druhá strana.",Google Search Console
+Návštevy z vyhľadávania,71,137,o 48 % menej,"Návštevy webu, ktoré prišli z Googlu a iných vyhľadávačov, bez reklamy.",Google Analytics
+Všetky návštevy webu,98,200,o 51 % menej,"Všetky návštevy dokopy, nech prišli odkiaľkoľvek.",Google Analytics
 Objednávky cez web,zatiaľ nemeriame,,,Koľko objednávok prišlo cez e-shop.,"Google Analytics, zapneme pri spustení nového webu"
 Tržby cez web,zatiaľ nemeriame,,,Za koľko eur sa cez e-shop predalo.,"Google Analytics, zapneme pri spustení nového webu"
 "Reklama (útrata, objednávky z reklamy)",zatiaľ nebeží,,,Koľko stála reklama a čo priniesla.,"Google Ads, pridáme po spustení reklamy"
